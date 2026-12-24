@@ -44,4 +44,4 @@ python -m unittest discover -s tests -v
 - `--exclude-ambiguous`: omit characters that are easy to confuse, such as `I`, `l`, `1`, `O`, and `0`
 - `--allow-missing-categories`: allow output without every enabled category represented
 
-The program prints generated passwords to the terminal. Avoid saving or sharing terminal output if you intend to use a generated value as a real credential.
+Use a unique password for each account and store it in a trusted password manager. The program prints passwords to the terminal, so avoid shared terminals, shell transcripts, and screen recordings when generating a real credential.
