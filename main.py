@@ -40,8 +40,8 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--count must be at least 1")
 
     try:
-        passwords = [
-            generate_password(
+        for index in range(1, args.count + 1):
+            password = generate_password(
                 args.length,
                 use_uppercase=args.use_uppercase,
                 use_lowercase=args.use_lowercase,
@@ -50,16 +50,12 @@ def main(argv: list[str] | None = None) -> int:
                 exclude_ambiguous=args.exclude_ambiguous,
                 require_each=args.require_each,
             )
-            for _ in range(args.count)
-        ]
+            if args.count > 1:
+                print(f"{index}: {password}")
+            else:
+                print(password)
     except ValueError as error:
         parser.error(str(error))
-
-    for index, password in enumerate(passwords, start=1):
-        if args.count > 1:
-            print(f"{index}: {password}")
-        else:
-            print(password)
     return 0
 
 
