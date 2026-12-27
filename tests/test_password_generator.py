@@ -1,4 +1,5 @@
 import string
+from itertools import product
 import unittest
 
 from password_generator import AMBIGUOUS_CHARACTERS, generate_password
@@ -38,6 +39,25 @@ class GeneratePasswordTests(unittest.TestCase):
             with self.subTest(length=length):
                 with self.assertRaisesRegex(ValueError, "positive integer"):
                     generate_password(length)
+
+    def test_each_enabled_category_is_present_for_all_combinations(self):
+        categories = (string.ascii_uppercase, string.ascii_lowercase, string.digits, string.punctuation)
+        for enabled in product((False, True), repeat=4):
+            if not any(enabled):
+                continue
+            with self.subTest(enabled=enabled):
+                password = generate_password(
+                    12,
+                    use_uppercase=enabled[0],
+                    use_lowercase=enabled[1],
+                    use_digits=enabled[2],
+                    use_symbols=enabled[3],
+                )
+                allowed = "".join(chars for chars, active in zip(categories, enabled) if active)
+                self.assertTrue(all(char in allowed for char in password))
+                for chars, active in zip(categories, enabled):
+                    if active:
+                        self.assertTrue(any(char in chars for char in password))
 
     def test_categories_need_not_all_appear_when_requested(self):
         password = generate_password(1, require_each=False)
