@@ -51,8 +51,9 @@ def generate_password(
             f"length must be at least {len(categories)} to include every enabled category"
         )
 
-    password = [secrets.choice(category) for category in categories] if require_each else []
     alphabet = "".join(categories)
-    password.extend(secrets.choice(alphabet) for _ in range(length - len(password)))
-    secrets.SystemRandom().shuffle(password)
-    return "".join(password)
+    # Rejection sampling keeps every valid password equally likely.
+    while True:
+        password = "".join(secrets.choice(alphabet) for _ in range(length))
+        if not require_each or all(any(char in category for char in password) for category in categories):
+            return password
